@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "hearthandrest",
+	"version": "${version}",
+	"name": "Hearth & Rest",
+	"description": "Rest by a warm campfire or cushion to gain a Valheim-style Rested buff against the Deep Freeze, plus Hot Cocoa for the road.",
+	"authors": [
+		"Oleg"
+	],
+	"license": "MIT",
+	"icon": "assets/hearthandrest/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.oleg.hearthandrest.Hearthandrest"
+		],
+		"client": [
+			"com.oleg.hearthandrest.client.HearthandrestClient"
+		],
+		"fabric-datagen": [
+			"com.oleg.hearthandrest.client.HearthandrestDataGenerator"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4.1",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

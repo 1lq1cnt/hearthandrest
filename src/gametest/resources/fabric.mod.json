@@ -1,0 +1,15 @@
+{
+	"schemaVersion": 1,
+	"id": "hearthandrest-test",
+	"version": "1.0.0",
+	"name": "Hearth & Rest Tests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-gametest": [
+			"com.oleg.hearthandrest.gametest.HearthandrestGameTest"
+		]
+	},
+	"depends": {
+		"hearthandrest": "*"
+	}
+}
