@@ -1,0 +1,6 @@
+{
+  "effect.hearthandrest.rested": "Отдохнувший",
+  "item.hearthandrest.hot_cocoa": "Горячее какао",
+  "message.hearthandrest.rested": "Вы согрелись и отдохнули",
+  "message.hearthandrest.warming": "Вы согреваетесь... (%s/%s с)"
+}

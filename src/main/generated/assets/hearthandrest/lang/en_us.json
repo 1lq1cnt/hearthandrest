@@ -1,0 +1,6 @@
+{
+  "effect.hearthandrest.rested": "Rested",
+  "item.hearthandrest.hot_cocoa": "Hot Cocoa",
+  "message.hearthandrest.rested": "You feel warm and rested",
+  "message.hearthandrest.warming": "Warming up... (%s/%ss)"
+}

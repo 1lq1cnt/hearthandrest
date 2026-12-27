@@ -29,14 +29,27 @@ public class HearthandrestDataGenerator implements DataGeneratorEntrypoint {
 
 			@Override
 			public void generateItemModels(ItemModelGenerators items) {
-				items.generateFlatItem(Hearthandrest.EXAMPLE_ITEM, ModelTemplates.FLAT_ITEM);
+				items.generateFlatItem(Hearthandrest.HOT_COCOA, ModelTemplates.FLAT_ITEM);
 			}
 		});
 
 		pack.addProvider((output, registries) -> new FabricLanguageProvider(output, "en_us", registries) {
 			@Override
 			public void generateTranslations(HolderLookup.Provider lookup, TranslationBuilder builder) {
-				builder.add(Hearthandrest.EXAMPLE_ITEM, "Example Item");
+				builder.add(Hearthandrest.HOT_COCOA, "Hot Cocoa");
+				builder.add(Hearthandrest.RESTED.value(), "Rested");
+				builder.add("message.hearthandrest.warming", "Warming up... (%s/%ss)");
+				builder.add("message.hearthandrest.rested", "You feel warm and rested");
+			}
+		});
+
+		pack.addProvider((output, registries) -> new FabricLanguageProvider(output, "ru_ru", registries) {
+			@Override
+			public void generateTranslations(HolderLookup.Provider lookup, TranslationBuilder builder) {
+				builder.add(Hearthandrest.HOT_COCOA, "Горячее какао");
+				builder.add(Hearthandrest.RESTED.value(), "Отдохнувший");
+				builder.add("message.hearthandrest.warming", "Вы согреваетесь... (%s/%s с)");
+				builder.add("message.hearthandrest.rested", "Вы согрелись и отдохнули");
 			}
 		});
 
@@ -50,10 +63,12 @@ public class HearthandrestDataGenerator implements DataGeneratorEntrypoint {
 				return new RecipeProvider(recipes, advancements) {
 					@Override
 					public void buildRecipes() {
-						this.shapeless(RecipeCategory.MISC, Hearthandrest.EXAMPLE_ITEM)
-								.requires(Items.STICK)
-								.requires(Items.COBBLESTONE)
-								.unlockedBy(getHasName(Items.STICK), this.has(Items.STICK))
+						this.shapeless(RecipeCategory.FOOD, Hearthandrest.HOT_COCOA, 2)
+								.requires(Items.MILK_BUCKET)
+								.requires(Items.COCOA_BEANS)
+								.requires(Items.SUGAR)
+								.requires(Items.GLASS_BOTTLE, 2)
+								.unlockedBy(getHasName(Items.COCOA_BEANS), this.has(Items.COCOA_BEANS))
 								.save(this.output);
 					}
 				};
