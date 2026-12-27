@@ -14,9 +14,6 @@
 		"main": [
 			"com.oleg.hearthandrest.Hearthandrest"
 		],
-		"client": [
-			"com.oleg.hearthandrest.client.HearthandrestClient"
-		],
 		"fabric-datagen": [
 			"com.oleg.hearthandrest.client.HearthandrestDataGenerator"
 		]

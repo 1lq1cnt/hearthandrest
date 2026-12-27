@@ -134,16 +134,38 @@ public class HearthandrestGameTest {
 		boolean mounted = player.startRiding(cushion, true, false);
 		helper.assertTrue(mounted && player.getVehicle() instanceof Cushion, "Player must be seated on Cushion");
 
+		BlockPos upgradeSeatPos = new BlockPos(4, 2, 5);
+		helper.setBlock(upgradeSeatPos.below(), Blocks.OAK_PLANKS);
+		Cushion upgradeCushion = helper.spawn(EntityTypes.CUSHION, upgradeSeatPos);
+
+		ServerPlayer upgrading = spawnSurvivalPlayer(helper, new Vec3(4.5, 2.0, 5.5));
+		upgrading.addEffect(new MobEffectInstance(Hearthandrest.RESTED, RestedMobEffect.CAMPFIRE_DURATION_TICKS, 0));
+		boolean upgradeMounted = upgrading.startRiding(upgradeCushion, true, false);
+		helper.assertTrue(
+				upgradeMounted && upgrading.getVehicle() instanceof Cushion,
+				"Upgrading player must be seated on Cushion"
+		);
+
 		// 120 ticks (6s) is >5s cushion rest and <10s standing rest.
 		helper.runAfterDelay(120, () -> {
 			MobEffectInstance rested = player.getEffect(Hearthandrest.RESTED);
+			MobEffectInstance upgraded = upgrading.getEffect(Hearthandrest.RESTED);
 			removePlayer(helper, player);
+			removePlayer(helper, upgrading);
 			cushion.discard();
+			upgradeCushion.discard();
 			helper.assertTrue(rested != null, "Sitting on Cushion near lit campfire must grant Rested in 5s");
 			helper.assertTrue(
 					rested.getDuration() >= RestedMobEffect.CUSHION_DURATION_TICKS - 100
 							&& rested.getDuration() <= RestedMobEffect.CUSHION_DURATION_TICKS,
 					"Cushion Rested duration must be ~15 min, got " + rested.getDuration()
+			);
+			helper.assertTrue(
+					upgraded != null
+							&& upgraded.getDuration() >= RestedMobEffect.CUSHION_DURATION_TICKS - 100
+							&& upgraded.getDuration() <= RestedMobEffect.CUSHION_DURATION_TICKS,
+					"Sitting on Cushion with 10 min Rested must upgrade to ~15 min in 5s, got "
+							+ (upgraded == null ? -1 : upgraded.getDuration())
 			);
 			helper.succeed();
 		});

@@ -3,6 +3,7 @@ package com.oleg.hearthandrest;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.core.BlockPos;
@@ -39,6 +40,7 @@ public final class CampfireRestHandler {
 		ServerPlayConnectionEvents.DISCONNECT.register(
 				(handler, server) -> PROGRESS_SECONDS.remove(handler.getPlayer().getUUID())
 		);
+		ServerLifecycleEvents.SERVER_STOPPED.register(server -> PROGRESS_SECONDS.clear());
 	}
 
 	private static void onServerTick(MinecraftServer server) {
