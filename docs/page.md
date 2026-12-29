@@ -39,3 +39,11 @@ Give campfires and cushions real gameplay value without breaking Vanilla balance
 - **Java:** 25+
 - **Environment:** Client & Server (required on both)
 - **License:** MIT
+
+<!--
+=== Published Project Links (1.0.0) ===
+Modrinth:   https://modrinth.com/mod/hearth-rest (ID: BKb1wU8R)
+CurseForge: https://www.curseforge.com/minecraft/mc-mods/hearth-rest (ID: 1908580)
+Web icon:   docs/icon-512.png (32x32->512x512 NearestNeighbor pixel art; live on both Modrinth & CurseForge)
+JAR icon:   src/main/resources/assets/hearthandrest/icon.png synced to 256x256 pixel art for next release (1.0.1)
+-->
